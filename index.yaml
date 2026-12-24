@@ -3,6 +3,28 @@ entries:
   celld:
   - apiVersion: v2
     appVersion: v0.3.0
+    created: "2026-12-24T20:13:19.136653903Z"
+    description: Self-hosted Durable Objects runtime (denoland/celld) for Kubernetes.
+    digest: 1ba2bee8502c1a9316b1e95b43fe33c580c64cccf8876be22266479a96aa5019
+    home: https://celld.dev
+    keywords:
+    - celld
+    - durable-objects
+    - workers
+    - deno
+    maintainers:
+    - email: pat@patscott.io
+      name: Patrick Lee Scott
+    name: celld
+    sources:
+    - https://github.com/denoland/celld
+    - https://github.com/hops-ops/celld-chart
+    type: application
+    urls:
+    - https://hops-ops.github.io/celld-chart/celld-0.5.3.tgz
+    version: 0.5.3
+  - apiVersion: v2
+    appVersion: v0.3.0
     created: "2026-12-24T20:08:59.853886974Z"
     description: Self-hosted Durable Objects runtime (denoland/celld) for Kubernetes.
     digest: a1d4a3b7f6ce47a69f9fbe37162e77ac02d3354bfbb645c89f44e09ccbd578e0
@@ -111,4 +133,4 @@ entries:
     urls:
     - https://hops-ops.github.io/celld-chart/celld-0.3.1.tgz
     version: 0.3.1
-generated: "2026-12-24T20:08:59.84994076Z"
+generated: "2026-12-24T20:13:19.135790181Z"
