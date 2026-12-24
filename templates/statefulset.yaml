@@ -158,7 +158,7 @@ spec:
               {{ include "celld.exportSharedCredentials.sh" . | nindent 14 }}
               {{- end }}
               case "$POD_IP" in
-                *:*) listen="[::]"; advertise="[$POD_IP]" ;;
+                *:*) listen="[::]"; advertise="$HOSTNAME.{{ include "celld.fullname" . }}-internal.$POD_NAMESPACE.svc" ;;
                 *) listen="0.0.0.0"; advertise="$POD_IP" ;;
               esac
               exec /usr/local/bin/celld \
@@ -180,6 +180,10 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: status.podIP
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
             - name: CELLD_WATCH
               value: /var/lib/celld/state
             {{- if $bucket }}
