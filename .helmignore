@@ -1,0 +1,7 @@
+.git
+.gitignore
+.github
+AGENTS.md
+renovate.json
+charts-out
+*.tgz
