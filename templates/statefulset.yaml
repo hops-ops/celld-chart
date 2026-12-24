@@ -157,13 +157,17 @@ spec:
               {{- if include "celld.sharedCredentials.enabled" . }}
               {{ include "celld.exportSharedCredentials.sh" . | nindent 14 }}
               {{- end }}
+              case "$POD_IP" in
+                *:*) listen="[::]"; advertise="$HOSTNAME.{{ include "celld.fullname" . }}-internal.$POD_NAMESPACE.svc" ;;
+                *) listen="0.0.0.0"; advertise="$POD_IP" ;;
+              esac
               exec /usr/local/bin/celld \
                 {{- if $bucket }}
                 --bucket {{ $bucket | quote }} \
                 {{- end }}
-                --listen 0.0.0.0:{{ .Values.server.httpPort }} \
-                --internal-listen 0.0.0.0:{{ .Values.server.internalPort }} \
-                --advertise "${POD_IP}:{{ .Values.server.internalPort }}"
+                --listen "$listen:{{ .Values.server.httpPort }}" \
+                --internal-listen "$listen:{{ .Values.server.internalPort }}" \
+                --advertise "$advertise:{{ .Values.server.internalPort }}"
           ports:
             - name: http
               containerPort: {{ .Values.server.httpPort }}
@@ -176,6 +180,10 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: status.podIP
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
             - name: CELLD_WATCH
               value: /var/lib/celld/state
             {{- if $bucket }}
